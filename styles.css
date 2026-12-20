@@ -1,0 +1,152 @@
+/* 紫微斗數排盤 — 文墨天機式版面：米白＋深棕 */
+:root {
+  --bg: #f7f2e7;
+  --panel: #fffdf7;
+  --ink: #2b2118;
+  --brown: #5d3c1a;
+  --accent: #8c5a2b;
+  --line: #d8c9a8;
+  --aux: #1d5fb8;
+  --sha: #c0392b;
+  --misc: #6b6257;
+  --lu: #1e8e4f;
+  --quan: #7b3fa0;
+  --ke: #1d5fb8;
+  --ji: #c0392b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 12px;
+  background: var(--bg); color: var(--ink);
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  line-height: 1.5;
+}
+header { text-align: center; margin: 8px 0 4px; }
+header h1 { margin: 0; font-size: 26px; color: var(--brown); letter-spacing: 4px; }
+.subtitle { margin: 2px 0 0; color: var(--accent); font-size: 13px; letter-spacing: 2px; }
+.panel {
+  max-width: 960px; margin: 10px auto; padding: 10px 14px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+}
+.row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 6px 0; }
+.row label { font-size: 14px; }
+input, select, button { font: inherit; font-size: 14px; }
+input[type="number"] { width: 64px; }
+button {
+  padding: 4px 12px; border: 1px solid var(--accent); border-radius: 6px;
+  background: #fff; color: var(--brown); cursor: pointer;
+}
+button.primary { background: var(--brown); color: #fdf6e3; font-weight: bold; padding: 6px 22px; }
+button:hover { filter: brightness(1.05); }
+.hint { color: var(--misc); font-size: 12px; }
+.error { color: var(--ji); margin: 4px 0 0; min-height: 1em; }
+.group label { margin-right: 6px; }
+.saved-chip { display: inline-flex; margin: 2px 4px 2px 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.saved-chip button { border: none; border-radius: 0; font-size: 12px; padding: 2px 8px; }
+.saved-del { color: var(--ji); }
+
+/* 運限列 */
+.mode-tabs { display: flex; gap: 8px; }
+.mode-tab { font-size: 16px; padding: 6px 20px; }
+.mode-tab.active { background: var(--brown); color: #fdf6e3; font-weight: bold; }
+.daxian-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.dx-btn { font-size: 12px; padding: 3px 8px; }
+.dx-btn.active { background: var(--accent); color: #fff; }
+.liunian-bar { margin-top: 8px; display: flex; gap: 8px; align-items: center; }
+
+/* 命盤 4×4 */
+main { max-width: 960px; margin: 0 auto; }
+.chart {
+  display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr);
+  aspect-ratio: 1 / 1; width: 100%;
+  border: 2px solid var(--brown); background: var(--panel);
+  container-type: inline-size;
+}
+.palace {
+  border: 1px solid var(--line); padding: 4px 6px; overflow: hidden;
+  display: flex; flex-direction: column; cursor: pointer; position: relative;
+  font-size: 2.5vw; font-size: 2.5cqw; line-height: 1.3;
+}
+.palace:hover { background: #fbf5e6; }
+.palace.sanfang { background: #f3ead2; }
+.palace.selected { background: #efe0bd; box-shadow: inset 0 0 0 2px var(--accent); }
+.p-head { display: flex; gap: 6px; align-items: baseline; border-bottom: 1px dashed var(--line); padding-bottom: 2px; }
+.p-name { font-weight: bold; color: var(--brown); font-size: 3.4vw; font-size: 3.4cqw; }
+.p-gz { color: var(--accent); font-size: 2.4vw; font-size: 2.4cqw; }
+.shen-badge { background: var(--accent); color: #fff; border-radius: 3px; font-size: 2vw; font-size: 2cqw; padding: 0 3px; margin-left: 3px; }
+.taisui { background: var(--ji); color: #fff; border-radius: 3px; font-size: 2vw; font-size: 2cqw; padding: 0 4px; }
+.p-mode { display: flex; gap: 6px; }
+.mode-name { font-size: 2.2vw; font-size: 2.2cqw; }
+.dx-name { color: #7b3fa0; }
+.ln-name { color: #1e8e4f; }
+.p-main { margin-top: 2px; }
+.star { display: inline-block; margin: 0 4px 1px 0; white-space: nowrap; }
+.star.main { font-size: 3.4vw; font-size: 3.4cqw; font-weight: bold; color: #141414; }
+.star.aux { font-size: 2.7vw; font-size: 2.7cqw; color: var(--aux); }
+.star.sha { font-size: 2.7vw; font-size: 2.7cqw; color: var(--sha); font-weight: bold; }
+.star.misc { font-size: 2.1vw; font-size: 2.1cqw; color: var(--misc); }
+.empty-palace { color: var(--misc); font-size: 2.6vw; font-size: 2.6cqw; }
+.bright { font-size: 1.9vw; font-size: 1.9cqw; color: var(--accent); font-weight: normal; }
+.sihua {
+  display: inline-block; border-radius: 3px; color: #fff; font-weight: bold;
+  font-size: 1.9vw; font-size: 1.9cqw; padding: 0 3px; margin-left: 2px; vertical-align: super;
+}
+.sihua.lu { background: var(--lu); }
+.sihua.quan { background: var(--quan); }
+.sihua.ke { background: var(--ke); }
+.sihua.ji { background: var(--ji); }
+.sihua.layer-dx { background: #fff; color: var(--quan); border: 1px solid var(--quan); }
+.sihua.layer-ln { background: #fff; color: var(--lu); border: 1px solid var(--lu); }
+.p-foot { margin-top: auto; border-top: 1px dashed var(--line); padding-top: 2px; display: flex; flex-direction: column; }
+.dx-age { font-size: 2.2vw; font-size: 2.2cqw; color: var(--brown); }
+.xx-age { font-size: 1.8vw; font-size: 1.8cqw; color: var(--misc); word-break: break-all; }
+
+/* 中央資訊區 */
+.center-info {
+  border: 1px solid var(--line); background: #fdf6e3;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 8px; gap: 3px;
+  font-size: 2.7vw; font-size: 2.7cqw;
+}
+.c-title { font-size: 3.6vw; font-size: 3.6cqw; font-weight: bold; color: var(--brown); letter-spacing: 2px; }
+.mode-info { color: var(--accent); font-size: 2.4vw; font-size: 2.4cqw; }
+
+/* 三方四正 */
+#sanfang h3 { margin: 4px 0 8px; color: var(--brown); }
+.sf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.sf-cell { border: 1px solid var(--line); border-radius: 6px; padding: 8px; font-size: 14px; }
+.sf-cell.self { background: #f3ead2; border-color: var(--accent); }
+.sf-head { font-weight: bold; color: var(--brown); margin-bottom: 4px; }
+.sf-cell .star { font-size: 15px; }
+.sf-cell .star.main { font-size: 17px; }
+.sf-cell .sihua { font-size: 11px; }
+.sf-cell .bright { font-size: 11px; }
+.sf-misc { color: var(--misc); }
+.sf-summary { margin: 10px 0 0; }
+
+/* 總表 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { border: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; }
+th { background: #f3ead2; color: var(--brown); white-space: nowrap; }
+details summary { cursor: pointer; font-weight: bold; color: var(--brown); }
+footer { text-align: center; color: var(--misc); font-size: 12px; margin: 16px 0; }
+
+/* 列印：只印命盤與三方四正 */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; padding: 0; }
+  main, .panel { max-width: none; }
+  .chart { border-color: #000; }
+  .palace { font-size: 11px; }
+  .star.main { font-size: 15px; }
+  .star.aux, .star.sha { font-size: 12px; }
+  .star.misc { font-size: 10px; }
+  .p-name { font-size: 14px; }
+  .center-info { font-size: 12px; }
+}
+@media (max-width: 560px) {
+  body { padding: 6px; }
+  header h1 { font-size: 20px; }
+  .panel { padding: 8px; }
+}

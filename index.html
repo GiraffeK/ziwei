@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>紫微斗數排盤（三合派）</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="no-print">
+  <h1>紫微斗數排盤</h1>
+  <p class="subtitle">三合派安星 · 文墨天機式命盤</p>
+</header>
+
+<section class="panel no-print" id="inputPanel">
+  <div class="row">
+    <label>姓名 <input type="text" id="name" placeholder="選填" size="10"></label>
+    <span class="group">
+      <label><input type="radio" name="cal" value="solar" checked> 國曆</label>
+      <label><input type="radio" name="cal" value="lunar"> 農曆</label>
+    </span>
+    <span id="solarPanel">
+      <label>出生日期 <input type="date" id="solarDate" min="1900-01-31" max="2100-12-31"></label>
+    </span>
+    <span id="lunarPanel" style="display:none">
+      <label>農曆 <input type="number" id="lunarYear" min="1900" max="2100" size="5"> 年
+      <input type="number" id="lunarMonth" min="1" max="12" size="3"> 月
+      <input type="number" id="lunarDay" min="1" max="30" size="3"> 日</label>
+      <label><input type="checkbox" id="lunarLeap"> 閏月</label>
+    </span>
+    <label>時間 <input type="time" id="time" value="00:30"></label>
+    <span class="group">
+      <label><input type="radio" name="gender" value="M" checked> 男</label>
+      <label><input type="radio" name="gender" value="F"> 女</label>
+    </span>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" id="trueSolar"> 真太陽時校正</label>
+    <label>出生地經度
+      <select id="lonPreset">
+        <option value="">自訂</option>
+        <option value="121.56">台北 121.56</option>
+        <option value="120.97">新竹 120.97</option>
+        <option value="120.68">台中 120.68</option>
+        <option value="120.20">台南 120.20</option>
+        <option value="120.31">高雄 120.31</option>
+        <option value="116.40">北京 116.40</option>
+        <option value="121.47">上海 121.47</option>
+        <option value="120">標準經線 120</option>
+      </select>
+      <input type="number" id="longitude" step="0.01" value="120" size="7">°E
+    </label>
+    <label><input type="checkbox" id="lateZi" checked> 晚子時算次日（23 時後）</label>
+    <label>閏月排盤
+      <select id="leapRule">
+        <option value="auto">自動（十五日界）</option>
+        <option value="this">按本月</option>
+        <option value="next">按下月</option>
+      </select>
+    </label>
+    <button type="button" id="chartBtn" class="primary">排盤</button>
+    <button type="button" id="printBtn">列印命盤</button>
+  </div>
+  <div class="row">
+    <span class="hint">最近命盤：</span>
+    <span id="savedList"></span>
+  </div>
+  <p id="error" class="error"></p>
+</section>
+
+<section class="panel no-print" id="modePanel">
+  <div class="mode-tabs">
+    <button type="button" class="mode-tab active" data-mode="benming">本命</button>
+    <button type="button" class="mode-tab" data-mode="daxian">大限</button>
+    <button type="button" class="mode-tab" data-mode="liunian">流年</button>
+  </div>
+  <div id="daxianBar" class="daxian-bar" style="display:none"></div>
+  <div id="liunianBar" class="liunian-bar" style="display:none">
+    <button type="button" id="lnPrev">◀</button>
+    <label>流年 <input type="number" id="liunianYear" min="1900" max="2100" size="6"></label>
+    <button type="button" id="lnNext">▶</button>
+  </div>
+  <p class="hint">點任一宮可看其三方四正。四化標示：生年（實底）、限（大限）、年（流年）；祿綠、權紫、科藍、忌紅。</p>
+</section>
+
+<main>
+  <div id="chart" class="chart" aria-label="紫微命盤"></div>
+</main>
+
+<section class="panel" id="sanfang"></section>
+
+<details class="panel no-print" open>
+  <summary>十二宮星曜總表</summary>
+  <div class="table-wrap">
+    <table id="palaceTable">
+      <thead><tr><th>宮位</th><th>干支</th><th>主星（亮度/生年四化）</th><th>輔星</th><th>煞星</th><th>雜曜</th><th>大限</th><th>小限</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</details>
+
+<footer class="no-print">
+  <p>安星口徑：三合派通行安法（詳見 README）。本程式為排盤工具，命理詮釋請自行參酌。</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
